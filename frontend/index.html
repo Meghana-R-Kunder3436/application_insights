@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Monitoring Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>📊 Application Monitoring Dashboard</h1>
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Loading...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Metrics Grid -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Total Requests</h3>
+                    </div>
+                    <div class="metric-value" id="totalRequests">0</div>
+                    <div class="metric-footer">📈 requests count</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Success Rate</h3>
+                    </div>
+                    <div class="metric-value" id="successRate">100%</div>
+                    <div class="metric-footer">✓ successful operations</div>
+                </div>
+
+                <div class="metric-card error">
+                    <div class="metric-header">
+                        <h3>Errors</h3>
+                    </div>
+                    <div class="metric-value" id="errorCount">0</div>
+                    <div class="metric-footer">⚠️ errors detected</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>Uptime</h3>
+                    </div>
+                    <div class="metric-value" id="uptime">00:00:00</div>
+                    <div class="metric-footer">⏱️ time running</div>
+                </div>
+            </section>
+
+            <!-- Tabs Section -->
+            <section class="tabs-section">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="logs" onclick="switchTab('logs')">
+                        📋 Application Logs
+                    </button>
+                    <button class="tab-btn" data-tab="metrics" onclick="switchTab('metrics')">
+                        📊 Metrics
+                    </button>
+                    <button class="tab-btn" data-tab="actions" onclick="switchTab('actions')">
+                        ⚙️ Actions
+                    </button>
+                </div>
+
+                <!-- Logs Tab -->
+                <div class="tab-content active" id="logs-tab">
+                    <div class="logs-container">
+                        <div class="logs-header">
+                            <h3>Real-time Logs</h3>
+                            <button class="btn-clear" onclick="clearLogs()">Clear Logs</button>
+                        </div>
+                        <div class="logs-list" id="logsList">
+                            <div class="log-entry info">
+                                <span class="log-time">[00:00:00]</span>
+                                <span class="log-level">INFO</span>
+                                <span class="log-message">Dashboard initialized and ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Metrics Tab -->
+                <div class="tab-content" id="metrics-tab">
+                    <div class="metrics-details">
+                        <div class="metric-item">
+                            <span class="metric-label">Requests /</span>
+                            <span class="metric-data" id="metricEndpoint">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Requests /feedback</span>
+                            <span class="metric-data" id="metricFeedback">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Requests /error</span>
+                            <span class="metric-data" id="metricError">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Server Status</span>
+                            <span class="metric-data" id="serverStatus">Checking...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions Tab -->
+                <div class="tab-content" id="actions-tab">
+                    <div class="actions-container">
+                        <div class="action-group">
+                            <h4>Test Endpoints</h4>
+                            <button class="btn-action btn-primary" onclick="testEndpoint('/')">
+                                🔗 Test Home Endpoint
+                            </button>
+                            <button class="btn-action btn-secondary" onclick="testEndpoint('/feedback')">
+                                💬 Test Feedback Endpoint
+                            </button>
+                            <button class="btn-action btn-danger" onclick="testEndpoint('/error')">
+                                ⚠️ Trigger Error
+                            </button>
+                        </div>
+
+                        <div class="action-group">
+                            <h4>System Actions</h4>
+                            <button class="btn-action btn-info" onclick="refreshData()">
+                                🔄 Refresh Dashboard
+                            </button>
+                            <button class="btn-action" onclick="toggleAutoRefresh()">
+                                ⏲️ Toggle Auto Refresh (<span id="autoStatus">ON</span>)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Last updated: <span id="lastUpdate">just now</span></p>
+            <p>Application Insights Monitoring System</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
